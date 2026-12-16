@@ -1,8 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  pack: { entry: ["src/index.ts"], dts: true },
-  fmt: { ignorePatterns: ["dist/**"] },
+  fmt: {},
   // `vp check` type-checks .ts files only when both options are on.
   lint: { options: { typeAware: true, typeCheck: true } },
   // The setup file blocks the network for every test in the package.

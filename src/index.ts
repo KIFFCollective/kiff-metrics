@@ -1,5 +1,5 @@
 /**
- * Opt-in metrics (SPEC 19, D40 to D48). With no `KIFF_METRICS` nothing is recorded and
+ * Opt-in metrics (docs/SPEC.md, D40 to D48). With no `KIFF_METRICS` nothing is recorded and
  * nothing leaves the process. There is no default endpoint anywhere in this package.
  * This package imports nothing (D44).
  */
@@ -52,7 +52,7 @@ const MAX_NAME_BYTES = 96;
 // Ours, not Cloudflare's: a prop is a short label, and a long string is likely free text.
 const MAX_VALUE_BYTES = 96;
 
-// D47 and SPEC 19: nothing that identifies a person or a session, and no secrets, belongs in
+// D47 and the spec: nothing that identifies a person or a session, and no secrets, belongs in
 // metrics. A guard against slips that reads declared names only; it cannot see what a value
 // holds, and a word it does not list passes. Names are split into words at camelCase and
 // punctuation, and neighbouring words are also read as one, so `userId` and `api_key` match.
@@ -187,7 +187,7 @@ const isAllowedValue = (value: unknown): value is Prop => {
 };
 
 /**
- * Keeps what the catalog allows. SPEC 19 says `record` never throws, and also that an
+ * Keeps what the catalog allows. The spec says `record` never throws, and also that an
  * undeclared event throws in tests. The two only meet through `strict`, which is off unless
  * a test sets it. Messages name the event and prop, never a prop's value.
  */

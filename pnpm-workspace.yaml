@@ -1,0 +1,9 @@
+# pnpm settings. This is a single package, not a workspace.
+
+# Vite+ replaces Vite with its own core build.
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+
+# pnpm runs dependency install scripts only when listed here.
+allowBuilds:
+  esbuild: true
